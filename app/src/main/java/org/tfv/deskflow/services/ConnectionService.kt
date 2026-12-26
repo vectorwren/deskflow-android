@@ -304,6 +304,8 @@ class ConnectionService : Service() {
           it.copy(
             isConnected = connected,
             ackReceived = if (connected) it.ackReceived else false,
+            // A dropped connection ends the screen focus: without this the border would return on reconnect
+            screen = if (connected) it.screen else it.screen.copy(isActive = false),
           )
         }
       }

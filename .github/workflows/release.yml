@@ -86,6 +86,7 @@ jobs:
         with:
           files: ${{ steps.sign_aab.outputs.signedReleaseFile }}
           tag_name: ${{ env.tag_name }}
+          draft: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -140,5 +141,6 @@ jobs:
         with:
           files: ${{ steps.sign_apk.outputs.signedReleaseFile }}
           tag_name: ${{ env.tag_name }}
+          draft: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

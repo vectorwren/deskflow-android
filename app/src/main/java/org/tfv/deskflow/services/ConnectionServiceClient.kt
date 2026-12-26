@@ -142,6 +142,10 @@ class ConnectionServiceClient(
             bundle.getSerializable("message", ScreenEvent.SetClipboard::class.java)
           }
 
+          ScreenEvent.Enter::class.java.name -> ScreenEvent.Enter
+
+          ScreenEvent.Leave::class.java.name -> ScreenEvent.Leave
+
           KeyboardEvent::class.java.name -> {
             bundle.getSerializable("message", KeyboardEvent::class.java)
           }

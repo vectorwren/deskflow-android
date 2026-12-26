@@ -281,6 +281,16 @@ class ConnectionService : Service() {
     return binder
   }
 
+  private fun sendEventToClients(event: ClientEvent) {
+    val bundle =
+      Bundle().apply {
+        putString("type", event.javaClass.name)
+        putSerializable("message", event)
+      }
+
+    sendToClients { onMessage(bundle) }
+  }
+
   /** Event handler for `ClientEventBus` events. */
   private fun onClientEvent(event: ClientEvent) {
     when (event) {
@@ -291,11 +301,15 @@ class ConnectionService : Service() {
         connectionStateModel.updateState {
           it.copy(screen = it.screen.copy(isActive = true))
         }
+        // GlobalInputService shows the cursor on Enter and hides it on Leave
+        sendEventToClients(event)
       }
       is ScreenEvent.Leave -> {
         connectionStateModel.updateState {
           it.copy(screen = it.screen.copy(isActive = false))
         }
+        // GlobalInputService shows the cursor on Enter and hides it on Leave
+        sendEventToClients(event)
       }
       is ConnectionEvent -> {
         val connected = event is ConnectionEvent.Connected
@@ -313,13 +327,7 @@ class ConnectionService : Service() {
       is ScreenEvent.SetClipboard,
       is MouseEvent,
       is KeyboardEvent -> {
-        val bundle =
-          Bundle().apply {
-            putString("type", event.javaClass.name)
-            putSerializable("message", event)
-          }
-
-        sendToClients { onMessage(bundle) }
+        sendEventToClients(event)
       }
     }
   }
